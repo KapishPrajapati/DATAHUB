@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}DataHub | Discover. Share. Compete.{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    <!-- Common Navbar -->
+    <nav class="navbar">
+
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">D</span>
+            DataHub
+        </a>
+
+        <div class="nav-links">
+            <a href="{{ url_for('explore') }}">Explore</a>
+            <a href="{{ url_for('home') }}#competitions">Competitions</a>
+            <a href="{{ url_for('home') }}#about">About</a>
+        </div>
+
+        <div class="nav-actions">
+
+            {% if session.get('user_id') %}
+
+                <div class="profile-menu">
+
+                    <button class="profile-btn" type="button">
+                        <span class="profile-icon">
+                            {{ (session.get('full_name') or session.get('username') or 'U')[0] | upper }}
+                        </span>
+
+                        <span class="profile-name">
+                            {{ session.get('username') }}
+                        </span>
+
+                        <span class="dropdown-arrow">▼</span>
+                    </button>
+
+                    <div class="profile-dropdown">
+
+                        <a href="{{ url_for('dashboard') }}">
+                            My Dashboard
+                        </a>
+
+                        <form action="{{ url_for('logout') }}" method="POST">
+                            <button type="submit" class="logout-btn">
+                                Logout
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}" class="login-btn">
+                    Log in
+                </a>
+
+                <a href="{{ url_for('register') }}" class="primary-btn">
+                    Get Started →
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    <!-- Page-specific Content -->
+    <main>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+    <!-- Common Footer -->
+    <footer>
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-icon">D</span>
+            DataHub
+        </a>
+
+        <p>
+            Built for data enthusiasts and machine learning explorers.
+        </p>
+
+        <span>© 2026 DataHub</span>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Login | DATAHUB
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-container">
+
+        <h1>Welcome Back to DATAHUB</h1>
+
+        <p>Log in to continue your data science journey.</p>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% for category, message in messages %}
+
+                <p class="{{ category }}">
+                    {{ message }}
+                </p>
+
+            {% endfor %}
+
+        {% endwith %}
+
+
+        <!-- Login Form -->
+
+        <form action="{{ url_for('login') }}" method="POST">
+
+            <div class="form-group">
+
+                <label for="identifier">
+                    Username or Email
+                </label>
+
+                <input
+                    type="text"
+                    id="identifier"
+                    name="identifier"
+                    placeholder="Enter username or email"
+                    autocomplete="username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit" class="primary-btn">
+                Login →
+            </button>
+
+        </form>
+
+
+        <p class="auth-link">
+            Don't have an account?
+
+            <a href="{{ url_for('register') }}">
+                Register here
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

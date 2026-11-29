@@ -1,0 +1,189 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+DataHub | Discover. Share. Compete.
+{% endblock %}
+
+
+{% block content %}
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="announcement">
+                <span class="dot"></span>
+                Your platform for data science
+            </div>
+
+            <h1>
+                Discover data.<br>
+                Build models.<br>
+                <span>Make an impact.</span>
+            </h1>
+
+            <p>
+                Explore datasets, share your discoveries,
+                and compete with data scientists to solve
+                real-world machine learning challenges.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="{{ url_for('explore') }}" class="primary-btn">
+                    Explore Datasets →
+                </a>
+
+                <a href="#competitions" class="secondary-btn">
+                    View Competitions
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <h3>01</h3>
+                    <p>Discover datasets</p>
+                </div>
+
+                <div>
+                    <h3>02</h3>
+                    <p>Build ML models</p>
+                </div>
+
+                <div>
+                    <h3>03</h3>
+                    <p>Compete & learn</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+
+            <div class="visual-card main-card">
+
+                <div class="card-top">
+                    <span class="card-label">DATASET OVERVIEW</span>
+                    <span class="live-dot"></span>
+                </div>
+
+                <h2>Customer Analytics</h2>
+
+                <p class="card-description">
+                    A sample dataset for machine learning
+                </p>
+
+                <div class="chart">
+                    <div class="bar" style="height: 45%"></div>
+                    <div class="bar" style="height: 70%"></div>
+                    <div class="bar" style="height: 55%"></div>
+                    <div class="bar" style="height: 85%"></div>
+                    <div class="bar" style="height: 65%"></div>
+                    <div class="bar" style="height: 95%"></div>
+                    <div class="bar" style="height: 75%"></div>
+                </div>
+
+                <div class="card-footer">
+                    <span>CSV · 24 MB</span>
+                    <span>↗ Explore</span>
+                </div>
+
+            </div>
+
+            <div class="floating-card">
+                <span class="floating-icon">🏆</span>
+
+                <div>
+                    <strong>ML Competition</strong>
+                    <p>Ready to compete?</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+
+    <section class="features" id="explore">
+
+        <div class="section-heading">
+
+            <span class="section-label">WHAT YOU CAN DO</span>
+
+            <h2>Everything you need to work with data.</h2>
+
+            <p>
+                A single place to discover datasets,
+                experiment with machine learning, and
+                share your knowledge.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+            <a href="{{ url_for('explore') }}" class="feature-card">
+
+                <div class="feature-icon purple">⌕</div>
+
+                <h3>Explore Datasets</h3>
+
+                <p>
+                Discover useful datasets for your
+                research, projects, and experiments.
+                </p>
+
+            </a>
+           
+
+            <div class="feature-card">
+
+                <div class="feature-icon blue">↥</div>
+
+                <h3>Share Your Data</h3>
+
+                <p>
+                    Upload datasets and make your work
+                    accessible to the community.
+                </p>
+
+            </div>
+
+            <div class="feature-card" id="competitions">
+
+                <div class="feature-icon orange">♜</div>
+
+                <h3>Join Competitions</h3>
+
+                <p>
+                    Test your machine learning skills
+                    and compete on the leaderboard.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA SECTION -->
+
+    <section class="cta" id="about">
+
+        <h2>Your next data science project starts here.</h2>
+
+        <p>
+            Discover. Share. Compete. Learn together.
+        </p>
+
+        <a href="{{ url_for('register') }}" class="primary-btn">
+            Get Started →
+        </a>
+
+    </section>
+
+{% endblock %}

@@ -1,0 +1,104 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Explore Datasets | DATAHUB
+{% endblock %}
+
+{% block content %}
+
+<section class="explore-section">
+
+    <div class="explore-heading">
+        <span class="section-label">DISCOVER DATA</span>
+        <h1>Explore Datasets</h1>
+        <p>Discover datasets shared by the DATAHUB community.</p>
+    </div>
+
+    <!-- Dataset Search Bar -->
+    <form action="{{ url_for('explore') }}"
+          method="GET"
+          class="dataset-search">
+
+        <input
+            type="text"
+            name="q"
+            placeholder="Search datasets by title or description..."
+            value="{{ search }}"
+        >
+
+        <button type="submit" class="search-btn">
+            Search
+        </button>
+
+        {% if search %}
+            <a href="{{ url_for('explore') }}" class="clear-search">
+                Clear
+            </a>
+        {% endif %}
+
+    </form>
+
+    {% if search %}
+        <p class="search-results">
+            Search results for: <strong>{{ search }}</strong>
+            ({{ datasets|length }} found)
+        </p>
+    {% endif %}
+
+    <!-- Dataset Cards -->
+    <div class="dataset-grid">
+
+        {% if datasets %}
+
+            {% for dataset in datasets %}
+
+                <a  href="{{url_for('dataset_detail',dataset_id=dataset.dataset_id)}}" 
+                class="dataset-card">
+
+                    <div class="dataset-card-top">
+                        <span class="dataset-format">
+                            {{ dataset.file_format | upper }}
+                        </span>
+
+                        <span class="dataset-visibility">
+                            Public
+                        </span>
+                    </div>
+
+                    <h2>{{ dataset.title }}</h2>
+
+                    <p class="dataset-description">
+                        {{ dataset.description or "No description available." }}
+                    </p>
+
+                    <div class="dataset-meta">
+                        <span>👤 {{ dataset.username }}</span>
+                        <span>
+                            {{ "%.2f"|format(dataset.file_size / 1048576) }} MB
+                        </span>
+                    </div>
+
+                </a>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="empty-datasets">
+                {% if search %}
+                    <h2>No matching datasets found</h2>
+                    <p>Try another keyword or clear your search.</p>
+                {% else %}
+                    <h2>No datasets found</h2>
+                    <p>Be the first to share a dataset with the community!</p>
+                {% endif %}
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

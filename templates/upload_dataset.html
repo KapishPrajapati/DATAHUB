@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Upload Dataset | DATAHUB
+{% endblock %}
+
+{% block content %}
+
+<section class="upload-section">
+
+    <div class="upload-container">
+
+        <div class="upload-heading">
+            <span class="section-label">CONTRIBUTE TO DATAHUB</span>
+            <h1>Upload Your Dataset</h1>
+            <p>Share your data with the community and help others discover new possibilities.</p>
+        </div>
+
+        <form action="{{ url_for('upload_dataset') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              class="upload-form">
+
+            <div class="form-group">
+                <label for="title">Dataset Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Customer Analytics Dataset"
+                    maxlength="150"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe your dataset..."
+                    rows="5"
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="dataset_file">Choose Dataset File</label>
+
+                <div class="file-upload-box">
+                    <input
+                        type="file"
+                        id="dataset_file"
+                        name="dataset_file"
+                        accept=".csv,.xlsx,.xls,.json,.parquet"
+                        required
+                    >
+
+                    <p>Supported formats: CSV, XLSX, XLS, JSON, PARQUET</p>
+                    <p>Maximum file size: 100 MB</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="visibility">Dataset Visibility</label>
+
+                <select id="visibility" name="visibility">
+                    <option value="public">Public - Everyone can access</option>
+                    <option value="private">Private - Only you can access</option>
+                </select>
+            </div>
+
+            <button type="submit" class="upload-submit">
+                Upload Dataset →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

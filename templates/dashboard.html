@@ -1,0 +1,67 @@
+
+
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard | DATAHUB
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard">
+
+    <div class="dashboard-header">
+        <div>
+            <h1>Welcome to DATAHUB!</h1>
+            <h2>Hello, {{ full_name }}!</h2>
+            <p>Here's an overview of your activity on DATAHUB.</p>
+        </div>
+    </div>
+
+    <div class="dashboard-profile">
+        <p><strong>Username:</strong> {{ username }}</p>
+        <p>You are successfully logged in.</p>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ url_for('upload_dataset') }}" class="primary-btn">
+            + Upload Dataset
+        </a>
+    </div>
+
+    <!-- Dashboard Statistics -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">📊</div>
+            <h3>My Datasets</h3>
+            <p class="stat-number">{{ total_datasets }}</p>
+            <span>Datasets uploaded</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <h3>Competitions Joined</h3>
+            <p class="stat-number">{{ total_competitions }}</p>
+            <span>Your joined competitions</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🚀</div>
+            <h3>My Submissions</h3>
+            <p class="stat-number">{{ total_submissions }}</p>
+            <span>Total submissions</span>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">⬇️</div>
+            <h3>My Downloads</h3>
+            <p class="stat-number">{{ total_downloads }}</p>
+            <span>Datasets downloaded</span>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

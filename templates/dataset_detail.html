@@ -1,0 +1,194 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+{{ dataset.title }} | DATAHUB
+{% endblock %}
+
+{% block content %}
+
+<section class="dataset-detail-section">
+
+    <a href="{{ url_for('explore') }}" class="back-link">
+        ← Back to Explore
+    </a>
+
+    <div class="dataset-detail-container">
+
+        <div class="detail-header">
+
+            <div class="detail-badges">
+                <span class="dataset-format">
+                    {{ dataset.file_format | upper }}
+                </span>
+
+                <span class="dataset-visibility">
+                    {{ dataset.visibility | title }}
+                </span>
+            </div>
+
+            <h1>{{ dataset.title }}</h1>
+
+            <p class="detail-description">
+                {{ dataset.description or "No description available." }}
+            </p>
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('download_dataset',
+                                    dataset_id=dataset.dataset_id) }}"
+                class="download-btn">
+                    ↓ Download Dataset
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="download-btn">
+                    Login to Download
+                </a>
+            {% endif %}
+
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="detail-information">
+
+            <h2>Dataset Information</h2>
+
+            <div class="detail-info-grid">
+
+                <div class="detail-info-item">
+                    <span>Uploaded By</span>
+                    <strong>
+                        {{ dataset.full_name or dataset.username }}
+                        (@{{ dataset.username }})
+                    </strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>File Format</span>
+                    <strong>{{ dataset.file_format | upper }}</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>File Size</span>
+                    <strong>
+                        {{ "%.2f"|format(dataset.file_size / 1048576) }} MB
+                    </strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Downloads</span>
+                    <strong>{{ dataset.download_count }}</strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Uploaded On</span>
+                    <strong>
+                        {{ dataset.created_at.strftime('%d %b %Y') }}
+                    </strong>
+                </div>
+
+                <div class="detail-info-item">
+                    <span>Visibility</span>
+                    <strong>{{ dataset.visibility | title }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="detail-divider"></div>
+
+        <div class="uploader-information">
+
+            <h2>About the Uploader</h2>
+
+            <h3>{{ dataset.full_name or dataset.username }}</h3>
+
+            <p>
+                {{ dataset.bio or "No uploader bio available." }}
+            </p>
+
+        </div>
+
+
+        <div class="detail-divider"></div>
+
+        <!-- Dataset Comments -->
+        <div class="comments-section">
+
+            <h2>Dataset Discussion</h2>
+
+            {% if session.get('user_id') %}
+
+                <form
+                    action="{{ url_for('add_comment',
+                            dataset_id=dataset.dataset_id) }}"
+                    method="POST"
+                    class="comment-form">
+
+                    <textarea
+                        name="comment_text"
+                        placeholder="Share your thoughts about this dataset..."
+                        required
+                        maxlength="2000"
+                    ></textarea>
+
+                    <button type="submit" class="comment-submit">
+                        Post Comment
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>
+                    <a href="{{ url_for('login') }}">Login</a>
+                    to join the discussion.
+                </p>
+
+            {% endif %}
+
+            <div class="comments-list">
+
+                {% if comments %}
+
+                    {% for comment in comments %}
+
+                        <div class="comment-card">
+
+                            <div class="comment-header">
+
+                                <strong>
+                                    {{ comment.full_name or comment.username }}
+                                </strong>
+
+                                <span>
+                                    {{ comment.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                                </span>
+
+                            </div>
+
+                            <p>{{ comment.comment_text }}</p>
+
+                        </div>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p class="no-comments">
+                        No comments yet. Be the first to start a discussion!
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+
+
+    </div>
+
+</section>
+
+{% endblock %}
